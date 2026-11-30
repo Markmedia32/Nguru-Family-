@@ -7,11 +7,11 @@ const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 async function request(url, body) {
   const response = await fetch(url, {
-    method: body ? "POST" : "GET",
-    headers: body ? { "Content-Type": "application/json" } : undefined,
+    method: body === undefined ? "GET" : "POST",
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     credentials: "same-origin",
     cache: "no-store",
-    ...(body ? { body: JSON.stringify(body) } : {}),
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 
   const result = await response.json().catch(() => ({}));
@@ -44,6 +44,7 @@ function useResponsiveVideo() {
   useEffect(() => {
     const media = window.matchMedia("(max-width: 760px)");
     const update = () => setIsPhone(media.matches);
+
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
@@ -183,13 +184,24 @@ export default function Homepage() {
   const [error, setError] = useState("");
   const [recipient, setRecipient] = useState("");
 
+  useEffect(() => {
+    // Wake the backend while the video loads; the page does not wait for it.
+    fetch("/api/health", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "same-origin",
+    }).catch(() => {});
+  }, []);
+
   async function identifyAttendee(event) {
     event.preventDefault();
     setError("");
     setLoading(true);
 
     try {
-      const result = await request("/api/account/status", { name: name.trim() });
+      const result = await request("/api/account/status", {
+        name: name.trim(),
+      });
       setPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -263,8 +275,8 @@ export default function Homepage() {
     setRevealPhase("shuffling");
 
     try {
-      // Fetches the saved assignment. This does not run the draw again.
-      const assignmentPromise = request("/api/draw/my-assignment", {});
+      // Read the saved match; this does not run the draw again.
+      const assignmentPromise = request("/api/draw/my-assignment");
 
       await wait(2200);
       const result = await assignmentPromise;
@@ -331,20 +343,6 @@ export default function Homepage() {
         </header>
 
         <div className="hero-video-frame">
-          <video
-            className="hero-video-backdrop"
-            key={`backdrop-${video}`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
-            <source src={video} type="video/mp4" />
-          </video>
-
           <video
             className="hero-video"
             key={video}

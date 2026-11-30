@@ -1,0 +1,1280 @@
+/* =========================================================
+   BASE
+   ========================================================= */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f4eddd;
+  background: #09160e;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --forest: #0c281a;
+  --forest-dark: #09160e;
+  --cream: #f4eddd;
+  --muted: #c8c1b0;
+  --gold: #d5b46a;
+  --red: #92102c;
+  --red-deep: #720b22;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Restrained scroll reveals */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms ease,
+    transform 750ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   HERO AND TRANSPARENT NAVBAR
+   ========================================================= */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #07150d;
+}
+
+.navbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  min-height: 78px;
+  flex: 0 0 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(22px, 5vw, 76px);
+  border-bottom: 1px solid rgba(244, 237, 221, .22);
+  background: transparent;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 19px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 45px);
+}
+
+.navbar nav a {
+  color: rgba(244, 237, 221, .84);
+  font-size: 10px;
+  transition: color 180ms ease;
+}
+
+.navbar nav a:hover {
+  color: var(--gold);
+}
+
+.navbar nav .nav-lockbox {
+  padding: 11px 14px;
+  border: 1px solid rgba(213, 180, 106, .7);
+  color: var(--gold);
+}
+
+/*
+  The background copy fills the entire video area.
+  The sharp copy fits inside it, preserving the full video frame.
+*/
+.hero-video-frame {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  place-items: center;
+  overflow: hidden;
+  background: #07150d;
+}
+
+.hero-video-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(20px) brightness(.4);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.hero-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.hero-scroll {
+  position: absolute;
+  right: 50%;
+  bottom: 18px;
+  z-index: 4;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(244, 237, 221, .62);
+  border-radius: 50%;
+  background: rgba(7, 21, 13, .72);
+  transform: translateX(50%);
+}
+
+.hero-scroll span {
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--cream);
+  border-bottom: 1px solid var(--cream);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* =========================================================
+   DIGITAL COUNTDOWN
+   ========================================================= */
+.countdown-section {
+  display: grid;
+  min-height: 82svh;
+  place-items: center;
+  padding: 85px 20px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: var(--forest);
+  text-align: center;
+}
+
+.countdown-content {
+  width: min(100%, 1200px);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+
+.countdown-content h1 {
+  margin: 15px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(47px, 7vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.digital-clock {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  margin: clamp(42px, 8vh, 76px) auto 0;
+}
+
+.clock-unit {
+  display: grid;
+  min-width: clamp(64px, 13vw, 160px);
+  justify-items: center;
+  gap: 11px;
+}
+
+.clock-face {
+  display: grid;
+  width: 100%;
+  min-height: clamp(78px, 13vw, 154px);
+  place-items: center;
+  border: 1px solid rgba(213, 180, 106, .72);
+  border-radius: 7px;
+  color: #d9f4d6;
+  background: #071710;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, .75),
+    0 6px 22px rgba(0, 0, 0, .18);
+  font-family: "Courier New", monospace;
+  font-size: clamp(45px, 9.5vw, 125px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(177, 241, 165, .42);
+}
+
+.clock-label {
+  color: var(--gold);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.time-note {
+  margin: 27px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.clock-arrived {
+  margin: 50px 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 66px);
+}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+.steps-section {
+  min-height: 80svh;
+  padding: clamp(72px, 10vh, 110px) 7vw 100px;
+  color: #17271d;
+  background: #f1ecdf;
+}
+
+.steps-heading {
+  text-align: center;
+}
+
+.steps-heading h2 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(43px, 6vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.steps-heading > p:last-child {
+  margin: 12px 0 0;
+  color: #626a62;
+  font-size: 12px;
+}
+
+.steps-list {
+  display: grid;
+  width: min(100%, 1120px);
+  margin: 58px auto 0;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 15px;
+  padding: 24px 18px;
+  border-top: 1px solid #af9152;
+  border-bottom: 1px solid rgba(23, 39, 29, .18);
+}
+
+.step-number {
+  color: #8d1830;
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.step h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+.step p {
+  margin: 11px 0 0;
+  color: #535e55;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   RED SECRET SANTA LOCKBOX
+   ========================================================= */
+.lockbox-section {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(70px, 10vh, 105px) 18px 58px;
+  background: var(--red);
+}
+
+.lockbox-heading {
+  max-width: 560px;
+  text-align: center;
+}
+
+.lockbox-kicker {
+  margin: 0;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.lockbox-heading h2 {
+  margin: 16px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(58px, 8vw, 88px);
+  font-weight: 400;
+  letter-spacing: -.05em;
+  line-height: .84;
+}
+
+.lockbox-heading > p:last-child {
+  margin: 19px 0 0;
+  color: rgba(255, 246, 226, .83);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.lockbox {
+  width: min(100%, 490px);
+  min-height: 320px;
+  margin-top: 34px;
+  padding: 0 32px 27px;
+  border: 1px solid rgba(246, 224, 174, .83);
+  background: var(--red-deep);
+  box-shadow: 0 22px 60px rgba(55, 0, 14, .3);
+}
+
+.lockbox-top {
+  display: flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(246, 224, 174, .37);
+  color: rgba(255, 246, 226, .74);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.lockbox-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 24px;
+}
+
+.lockbox-form label {
+  margin-top: 5px;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.lockbox-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 246, 226, .66);
+  border-radius: 0;
+  outline: none;
+  color: #fff8e9;
+  background: rgba(57, 0, 14, .24);
+  font-size: 13px;
+}
+
+.lockbox-form input::placeholder {
+  color: rgba(255, 246, 226, .59);
+}
+
+.lockbox-form input:focus {
+  border-color: #fff0c6;
+  box-shadow: 0 0 0 3px rgba(255, 240, 198, .12);
+}
+
+.form-intro {
+  margin: 5px 0;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.lockbox-button {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 9px;
+  border: 1px solid #f2e4c6;
+  color: #641020;
+  background: #f2e4c6;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  transition:
+    color 180ms,
+    background 180ms,
+    transform 180ms;
+}
+
+.lockbox-button:hover:not(:disabled) {
+  color: #fff8e9;
+  background: #5d0c20;
+  transform: translateY(-2px);
+}
+
+.lockbox-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.lockbox-ready {
+  display: grid;
+  gap: 8px;
+  padding-top: 28px;
+  text-align: center;
+}
+
+.lockbox-ready > p {
+  margin: 0 0 8px;
+  color: rgba(255, 246, 226, .85);
+  font-size: 12px;
+}
+
+.text-button {
+  justify-self: center;
+  padding: 8px;
+  border: 0;
+  color: #f2dba5;
+  background: transparent;
+  cursor: pointer;
+  font-size: 9px;
+  text-decoration: underline;
+}
+
+.lockbox-error {
+  margin: 12px 0 0;
+  color: #fff0d7;
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.lockbox-footnote {
+  margin: 19px 0 0;
+  color: rgba(255, 246, 226, .68);
+  font-size: 7px;
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(100, 16, 32, .3);
+  border-top-color: #641020;
+  border-radius: 50%;
+  animation: spinner-turn .7s linear infinite;
+}
+
+.assignment {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 25px;
+  text-align: center;
+  animation: assignment-reveal 750ms ease both;
+}
+
+.assignment-label {
+  margin: 0;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.assignment h3 {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 8vw, 59px);
+  font-weight: 400;
+}
+
+.assignment > p:not(.assignment-label) {
+  margin: 14px 0 0;
+  color: rgba(255, 246, 226, .85);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: italic;
+}
+
+/* =========================================================
+   FOOTER AND LOADING MOTION
+   ========================================================= */
+.footer {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 5vw;
+  color: rgba(244, 237, 221, .65);
+  background: #09160e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.footer a {
+  color: var(--gold);
+}
+
+@keyframes spinner-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes assignment-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   PHONE LAYOUT
+   ========================================================= */
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 70px;
+    flex-basis: 70px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+
+  .brand {
+    font-size: 8px;
+  }
+
+  .brand-mark {
+    width: 29px;
+    height: 29px;
+  }
+
+  .navbar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 5px 0 3px;
+  }
+
+  .navbar nav a {
+    font-size: 8px;
+  }
+
+  .navbar nav .nav-lockbox {
+    padding: 8px;
+  }
+
+  .hero-video-frame {
+    min-height: 0;
+  }
+
+  .hero-video-backdrop {
+    filter: blur(16px) brightness(.4);
+  }
+
+  .hero-video {
+    object-fit: contain;
+  }
+
+  .countdown-section {
+    min-height: 78svh;
+    padding: 70px 12px;
+  }
+
+  .countdown-content h1 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .digital-clock {
+    gap: 7px;
+    margin-top: 48px;
+  }
+
+  .clock-unit {
+    min-width: 21vw;
+    gap: 8px;
+  }
+
+  .clock-face {
+    min-height: 72px;
+    font-size: clamp(38px, 12vw, 58px);
+  }
+
+  .clock-label {
+    font-size: 6px;
+    letter-spacing: .12em;
+  }
+
+  .steps-section {
+    padding: 72px 22px 80px;
+  }
+
+  .steps-heading h2 {
+    font-size: clamp(39px, 10vw, 55px);
+  }
+
+  .steps-list {
+    margin-top: 40px;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    padding: 20px 3px;
+  }
+
+  .lockbox-section {
+    padding: 70px 14px 48px;
+  }
+
+  .lockbox-heading h2 {
+    font-size: 60px;
+  }
+
+  .lockbox {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 18px 15px;
+    text-align: center;
+  }
+
+  .footer span:last-child {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Password show/hide control */
+.password-field {
+  display: grid;
+  gap: 10px;
+}
+
+.password-field > label {
+  margin-top: 5px;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 68px;
+}
+
+.password-visibility {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  padding: 7px 4px;
+  border: 0;
+  color: #f2dba5;
+  background: transparent;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.password-visibility:hover {
+  color: #fff8e9;
+}
+
+.password-visibility:focus-visible {
+  outline: 1px solid #fff0c6;
+  outline-offset: 2px;
+}
+/* =========================================================
+   PASSWORD SETUP FINISH
+   ========================================================= */
+.form-intro {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.setup-complete {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 10px;
+  text-align: center;
+  animation: setup-arrive 700ms ease both;
+}
+
+.setup-lock {
+  position: relative;
+  display: grid;
+  width: 54px;
+  height: 47px;
+  margin-top: 14px;
+  place-items: center;
+  border: 1px solid #d5b46a;
+  border-radius: 7px;
+  background: #09160e;
+  box-shadow: 0 0 28px rgba(213, 180, 106, .24);
+}
+
+.setup-lock::before {
+  position: absolute;
+  top: -20px;
+  left: 15px;
+  width: 22px;
+  height: 24px;
+  border: 2px solid #d5b46a;
+  border-bottom: 0;
+  border-radius: 15px 15px 0 0;
+  content: "";
+}
+
+.setup-lock span {
+  width: 5px;
+  height: 12px;
+  border-radius: 4px;
+  background: #f2dba5;
+}
+
+.setup-kicker {
+  margin: 26px 0 0;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.setup-complete h3 {
+  margin: 12px 0 10px;
+  color: #fff8e9;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: .95;
+}
+
+.lockbox-form--sealing {
+  animation: password-seal 600ms ease both;
+}
+
+/* =========================================================
+   SECRET SANTA SHUFFLE AND SUSPENSE
+   ========================================================= */
+.lockbox-draw-note {
+  margin: 12px 0 0;
+  color: rgba(255, 246, 226, .72);
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.reveal-process {
+  display: grid;
+  min-height: 220px;
+  align-content: center;
+  justify-items: center;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.shuffle-stage {
+  position: relative;
+  display: grid;
+  width: 132px;
+  height: 132px;
+  place-items: center;
+  border: 1px solid rgba(242, 219, 165, .5);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(242, 219, 165, .13), transparent 68%);
+}
+
+.shuffle-stage > span {
+  position: absolute;
+  color: #f2dba5;
+  font-size: 19px;
+  animation: shuffle-orbit 1.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--shuffle-index) * -100ms);
+}
+
+.shuffle-stage > span:nth-child(1) { --x: -40px; --y: -36px; }
+.shuffle-stage > span:nth-child(2) { --x: 0px; --y: -52px; }
+.shuffle-stage > span:nth-child(3) { --x: 40px; --y: -36px; }
+.shuffle-stage > span:nth-child(4) { --x: 52px; --y: 2px; }
+.shuffle-stage > span:nth-child(5) { --x: 36px; --y: 40px; }
+.shuffle-stage > span:nth-child(6) { --x: 0px; --y: 52px; }
+.shuffle-stage > span:nth-child(7) { --x: -40px; --y: 38px; }
+.shuffle-stage > span:nth-child(8) { --x: -52px; --y: 0px; }
+.shuffle-stage > span:nth-child(9) { --x: 0px; --y: 0px; }
+
+.shuffle-thread {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border: 1px solid transparent;
+  border-top-color: #f2dba5;
+  border-right-color: #f2dba5;
+  border-radius: 50%;
+  opacity: .8;
+}
+
+.reveal-process--shuffling .shuffle-thread {
+  animation: thread-spin 850ms linear infinite;
+}
+
+.reveal-process--thread .shuffle-thread {
+  width: 92px;
+  height: 92px;
+  border: 2px solid #f2dba5;
+  box-shadow: 0 0 18px rgba(242, 219, 165, .5);
+  animation: thread-tighten 1.5s ease-in-out infinite alternate;
+}
+
+.reveal-process--drumroll .shuffle-stage {
+  animation: drumroll-pulse 350ms ease-in-out infinite alternate;
+}
+
+.reveal-process--drumroll .shuffle-stage > span {
+  color: #fff4d0;
+  animation: drumroll-flash 350ms ease-in-out infinite alternate;
+}
+
+.process-title {
+  margin: 20px 0 0;
+  color: #f2dba5;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.process-caption {
+  margin: 6px 0 0;
+  color: rgba(255, 246, 226, .72);
+  font-size: 9px;
+}
+
+/* =========================================================
+   FINAL GIFTEE CARD — MATCHES THE REFERENCE
+   ========================================================= */
+.lockbox--revealed {
+  display: flex;
+  width: min(100%, 700px);
+  min-height: 0;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.assignment-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 56px 28px;
+  border: 3px solid #d9ad3e;
+  border-radius: 45px;
+  color: #092c20;
+  background: #fff5e3;
+  box-shadow: 0 25px 80px rgba(39, 0, 8, .24);
+  text-align: center;
+  animation: card-arrive 950ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.assignment-seal {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #d9ad3e;
+  border-radius: 50%;
+  background: #a20d2d;
+  box-shadow: 0 0 0 5px rgba(217, 173, 62, .08);
+}
+
+.assignment-script {
+  position: relative;
+  z-index: 2;
+  margin: 21px 0 0;
+  color: #a10e2d;
+  font-family: "Allura", "Brush Script MT", cursive;
+  font-size: clamp(35px, 6vw, 52px);
+  line-height: 1;
+}
+
+.assignment-card h3 {
+  position: relative;
+  z-index: 2;
+  margin: 23px 0 0;
+  color: #092c20;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(45px, 8vw, 72px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  animation: name-arrive 900ms 250ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.assignment-rule {
+  position: relative;
+  z-index: 2;
+  width: 96px;
+  height: 1px;
+  margin-top: 25px;
+  background: #d9ad3e;
+}
+
+.assignment-secret {
+  position: relative;
+  z-index: 2;
+  margin: 24px 0 0;
+  color: #4d655b;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.hide-giftee {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 230px;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 31px;
+  padding: 0 22px;
+  border: 1px solid #b6b8a8;
+  border-radius: 999px;
+  color: #0d3427;
+  background: #f4ecda;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.hide-giftee:hover {
+  border-color: #0d3427;
+  color: #fff5e3;
+  background: #0d3427;
+  transform: translateY(-2px);
+}
+
+.hide-giftee svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* Confetti appears only with the final reveal. */
+.reveal-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reveal-confetti i {
+  position: absolute;
+  top: -12%;
+  left: calc((var(--confetti-index) * 47 + 7) * 1%);
+  width: 8px;
+  height: 13px;
+  background: var(--confetti-color);
+  opacity: 0;
+  transform: rotate(calc(var(--confetti-index) * 31deg));
+  animation: confetti-fall 2.8s ease-out forwards;
+  animation-delay: calc(var(--confetti-index) * 24ms);
+}
+
+.reveal-confetti i:nth-child(3n) {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.reveal-confetti i:nth-child(4n) {
+  width: 5px;
+  height: 16px;
+}
+
+/* =========================================================
+   PASSWORD VISIBILITY
+   ========================================================= */
+.password-field {
+  display: grid;
+  gap: 10px;
+}
+
+.password-field > label {
+  margin-top: 5px;
+  color: #f2dba5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 68px;
+}
+
+.password-visibility {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  padding: 7px 4px;
+  border: 0;
+  color: #f2dba5;
+  background: transparent;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.password-visibility:hover {
+  color: #fff8e9;
+}
+
+/* =========================================================
+   REVEAL ANIMATIONS
+   ========================================================= */
+@keyframes shuffle-orbit {
+  from {
+    opacity: .35;
+    transform: translate(var(--x), var(--y)) rotate(-18deg) scale(.82);
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)) rotate(18deg) scale(1.15);
+  }
+}
+
+@keyframes thread-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes thread-tighten {
+  from { transform: rotate(0) scale(.82); opacity: .45; }
+  to { transform: rotate(180deg) scale(1.12); opacity: 1; }
+}
+
+@keyframes drumroll-pulse {
+  from { transform: scale(.96); box-shadow: 0 0 0 rgba(242, 219, 165, 0); }
+  to { transform: scale(1.05); box-shadow: 0 0 40px rgba(242, 219, 165, .45); }
+}
+
+@keyframes drumroll-flash {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0);
+  }
+  12% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(calc((var(--confetti-index) % 2 - .5) * 130px), 570px, 0)
+      rotate(680deg);
+  }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    clip-path: inset(45% 0 45% 0 round 45px);
+    transform: scale(.94);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 45px);
+    transform: scale(1);
+  }
+}
+
+@keyframes name-arrive {
+  from { opacity: 0; filter: blur(8px); transform: translateY(13px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes password-seal {
+  0% { transform: scale(1); }
+  45% { transform: scale(.985); }
+  100% { transform: scale(1); }
+}
+
+@keyframes setup-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Keep the reveal card comfortable on phones. */
+@media (max-width: 600px) {
+  .lockbox--revealed {
+    width: min(100%, 510px);
+  }
+
+  .assignment-card {
+    min-height: 440px;
+    padding: 45px 18px;
+    border-radius: 34px;
+  }
+
+  .assignment-card h3 {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+
+  .assignment-secret {
+    font-size: 15px;
+  }
+
+  .hide-giftee {
+    min-width: 205px;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assignment-card,
+  .assignment-card h3,
+  .reveal-confetti i,
+  .shuffle-stage *,
+  .setup-complete {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

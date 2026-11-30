@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://nguru-family.onrender.com"
+      "destination": "https://nguru-family.onrender.com/api/:path*"
     }
   ]
 }

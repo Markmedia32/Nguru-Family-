@@ -276,7 +276,7 @@ export default function Homepage() {
 
     try {
       // Read the saved match; this does not run the draw again.
-      const assignmentPromise = request("/api/draw/my-assignment");
+      const assignmentPromise = request("/api/draw/my-assignment", {});
 
       await wait(2200);
       const result = await assignmentPromise;
